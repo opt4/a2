@@ -21,7 +21,7 @@ public class CopyRangeTest {
     @Test
     void testBeginningCopyRange() {
         int[] src = {1, 2, 3, 4, 5, 6};
-        int[] dst = {0, 0, 0, 0, 0, 0};
+        int[] dst = new int[6];
         int[] dstExpected = {0, 0, 1, 2, 3, 0};
         assertTrue(ArrayUtilities.copyRange(src, 0, dst, 2, 3));
         assertArrayEquals(dst, dstExpected);
@@ -33,7 +33,7 @@ public class CopyRangeTest {
     @Test
     void testSrcOutOfBounds() {
         int[] src = {1, 2, 3, 4, 5, 6};
-        int[] dst = {0, 0, 0, 0, 0, 0};
+        int[] dst = new int[6];
         int[] srcInit = {1, 2, 3, 4, 5, 6};
         int[] dstInit = {0, 0, 0, 0, 0, 0};
         assertFalse(ArrayUtilities.copyRange(src, 2, dst, 2, 6));
@@ -46,9 +46,9 @@ public class CopyRangeTest {
     @Test
     void testStartOfBounds() {
         int[] src = {1, 2, 3, 4, 5, 6};
-        int[] dst = {0, 0, 0, 0, 0, 0};
+        int[] dst = new int[6];
         int[] srcInit = {1, 2, 3, 4, 5, 6};
-        int[] dstInit = {0, 0, 0, 0, 0, 0};
+        int[] dstInit = new int[6];
         assertFalse(ArrayUtilities.copyRange(src, 8, dst, 2, 1));
         assertFalse(ArrayUtilities.copyRange(src, 2, dst, -2, 2));
         assertArrayEquals(src, srcInit);
@@ -67,6 +67,18 @@ public class CopyRangeTest {
         assertArrayEquals(dst, dstInit);
     }
 
+    @DisplayName ("WHEN length <0, THEN returns 'false' does not alter either array.")
+    @Test
+    void testLengthZero() {
+        int[] src = {8, 9, 3, 4, 5, 2, 3, 1, 6, 1, 3};
+        int[] dst = {1, 3, 5, 2, 3};
+        int[] srcInit = {8, 9, 3, 4, 5, 2, 3, 1, 6, 1, 3};
+        int[] dstInit = {1, 3, 5, 2, 3};
+        assertTrue(ArrayUtilities.copyRange(src, 2, dst, 2, -0));
+        assertArrayEquals(src, srcInit);
+        assertArrayEquals(dst, dstInit);
+    }
+
     @DisplayName ("WHEN the data range is copied from an array to itself (src = dst), THEN returns "
             + "'true' when valid inputs are used")
     @Test
@@ -78,4 +90,23 @@ public class CopyRangeTest {
         assertFalse(ArrayUtilities.copyRange(src, 0, src, 2, -4));
         assert(src == dst);
     }
+
+
+    @DisplayName ("WHEN src integers are not manually initialized (automatically assigned to zero),"
+            + " THEN copies those to dst and returns true")
+    @Test
+    void testNull() {
+        int[] src = new int[9];
+        int[] dst = {1, 2, 3, 4, 5, 6, 3, 4, 3, 92, 8};
+        int[] dstExpected = {1, 2, 0, 0, 5, 6, 3, 4, 3, 92, 8};;
+
+        assertTrue(ArrayUtilities.copyRange(src, 7, dst, 2, 2));
+        assertArrayEquals(dst, dstExpected);
+    }
+
+
+
+
+
+
 }
