@@ -22,9 +22,9 @@ public class CopyRangeTest {
     void testBeginningCopyRange() {
         int[] src = {1, 2, 3, 4, 5, 6};
         int[] dst = {0, 0, 0, 0, 0, 0};
-        int[] dstExpected = {0, 0, 0, 1, 2, 3}
+        int[] dstExpected = {0, 0, 1, 2, 3, 0};
         assertTrue(ArrayUtilities.copyRange(src, 0, dst, 2, 3));
-        assertArrayEquals(src, dstExpected);
+        assertArrayEquals(dst, dstExpected);
     }
 
 
