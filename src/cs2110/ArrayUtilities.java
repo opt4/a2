@@ -28,7 +28,8 @@ public class ArrayUtilities {
                 || ((dstStart+length) > dst.length)) { //won't go outside bounds of dst
             return false;
         }
-        //TODO comment on invariant
+        // At the x = k step, dst[dstStart, dstStart + k] holds values from
+        // src[srcStart, srcStart + k]
         for (int x=0; x<length; x++) {
              dst[dstStart+x] = src[srcStart+x];
         }
@@ -44,27 +45,31 @@ public class ArrayUtilities {
      */
     static boolean copy2DRange(int[][] src, int srcI, int srcJ, int[][] dst, int dstI, int dstJ,
             int height, int width) {
-        // TODO 6b: Complete the definition of this method. You may not call any methods outside of
-        //  the `ArrayUtilities` class, and you must document the invariants of any loop(s) with a
-        //  comment.
-        if ((height < 0) || (width < 0)
-            || (srcI < 0) || ((srcI + height) > src.length)
+
+        // Input checks:
+        if ((height < 0) || (width < 0) // check height and width are greater than or equal to 0
+            || (srcI < 0) // check starting row index of src is greater than or equal to 0
+            || ((srcI + height) > src.length) //
             || (dstI < 0) || ((dstI + height) > dst.length)
             || (srcJ < 0) || (dstJ <0)) {
             return false;
         }
-        // TODO comment on loop invariant
+
+        // At the x = k step, the width of the rectangular region we are trying to copy
+        // is within the bounds of the rows in src, src[srcI, srcI = k].
         for (int x=0; x<height; x++) {
-            if ((srcJ+width)>src[x].length){
+            if ((srcJ+width)>src[srcI + x].length){ // LIV - I changed the index from [x] to [srcI + x]
+                // here & on lines 65, 72. So should write tests for 2darray to make sure this works
                 return false;
             }
-            if ((dstJ+width)>dst[x].length){
+            if ((dstJ+width)>dst[dstI + x].length){
                 return false;
             }
         }
-        // TODO comment on loop invariant
+        // At the i = k step, dst[dstI, dstI + k] holds values from src[srcI, srcI + k] according to
+        // dstI, dstJ, and length.
         for (int i=0; i<height; i++) {
-            copyRange(src[i], srcJ, dst[i], dstJ, width);
+            copyRange(src[srcI + i], srcJ, dst[srcI + i], dstJ, width);
             }
         return true;
     }
