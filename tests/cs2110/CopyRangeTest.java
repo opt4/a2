@@ -41,6 +41,19 @@ public class CopyRangeTest {
         assertArrayEquals(dst, dstInit);
     }
 
+    @DisplayName("WHEN the range attempts to go outside of the bounds of dst, THEN method returns 'false' "
+            + "and does not alter either array")
+    @Test
+    void testDstOutOfBounds() {
+        int[] src = {1, 2, 3, 4, 5, 6};
+        int[] dst = new int[6];
+        int[] srcInit = {1, 2, 3, 4, 5, 6};
+        int[] dstInit = {0, 0, 0, 0, 0, 0};
+        assertFalse(ArrayUtilities.copyRange(src, 0, dst, 4, 3));
+        assertArrayEquals(src, srcInit);
+        assertArrayEquals(dst, dstInit);
+    }
+
     @DisplayName("WHEN dstStart or srcStart are out of the bounds of their respective arrays, THEN "
             + "returns 'false' and does not alter either array.")
     @Test
