@@ -23,6 +23,25 @@ public class Copy2DRangeTest {
     }
 
     @Test
+    @DisplayName("WHEN copying full valid submatrix to itself, THEN values are copied and returns true")
+    void testFullSelfCopy() {
+        int[][] src = {
+                {1, 2, 3},
+                {4, 5, 6},
+                {7, 8, 9}
+        };
+        int[][] exp = {
+                {1, 2, 3},
+                {4, 5, 6},
+                {7, 8, 9}
+        };
+        assertTrue(ArrayUtilities.copy2DRange(src, 0, 0, src, 0, 0, 3, 3));
+        assertArrayEquals(src[0], exp[0]);
+        assertArrayEquals(src[1], exp[1]);
+        assertArrayEquals(src[2], exp[2]);
+    }
+
+    @Test
     @DisplayName("WHEN copying zero height or width, THEN returns true and makes no changes")
     void testZeroHeightOrWidth() {
         int[][] src = {{1,2}, {3,4}};
@@ -91,10 +110,13 @@ public class Copy2DRangeTest {
         assertArrayEquals(exp, src);
     }
 
+
+
     @Test
     @DisplayName("WHEN ragged arrays are used and widths are valid, THEN copy succeeds")
     void testRaggedArrays() {
         int[][] src = {
+                {1,2},
                 {1,2,3,4},
                 {5,6}
         };
@@ -102,8 +124,9 @@ public class Copy2DRangeTest {
                 {9,9,9,9},
                 {9,9}
         };
-        assertTrue(ArrayUtilities.copy2DRange(src, 0, 1, dst, 0, 0, 1, 3));
-        assertArrayEquals(new int[]{2,3,4,9}, dst[0]);
+        assertTrue(ArrayUtilities.copy2DRange(src, 0, 0, dst, 0, 0, 2, 2));
+        assertArrayEquals(new int[]{1,2,9,9}, dst[0]);
+        assertArrayEquals(new int[]{1,2}, dst[1]);
     }
 
 
@@ -123,4 +146,26 @@ public class Copy2DRangeTest {
         assertTrue(ArrayUtilities.copy2DRange(src, 1, 1, dst, 1, 1, 1, 1));
         assertArrayEquals(dst, dstExpected);
     }
+
+    @DisplayName("WHEN an array is copied to itself and the rectangular regions overlap, THEN returns "
+            + "true and completes the copy as expected")
+    @Test
+    void testSelfOverlap() {
+        int[][] src = {
+                {1,2,3,4},
+                {5,6,7},
+                {8,9,10,11,12,13},
+                {1,2,3,4,5}
+        };
+        int[][] exp = {
+                {1,2,3,4},
+                {5,6,7},
+                {1,2,3,11,12,13},
+                {5,6,7,4,5}
+        };
+        assertTrue(ArrayUtilities.copy2DRange(src,0,0, src, 2, 0, 2,3));
+        assertArrayEquals(src, exp);
+    }
+
+
 }
