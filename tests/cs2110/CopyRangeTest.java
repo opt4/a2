@@ -87,7 +87,7 @@ public class CopyRangeTest {
         int[] dst = {1, 3, 5, 2, 3};
         int[] srcInit = {8, 9, 3, 4, 5, 2, 3, 1, 6, 1, 3};
         int[] dstInit = {1, 3, 5, 2, 3};
-        assertTrue(ArrayUtilities.copyRange(src, 2, dst, 2, -0));
+        assertTrue(ArrayUtilities.copyRange(src, 2, dst, 2, 0));
         assertArrayEquals(src, srcInit);
         assertArrayEquals(dst, dstInit);
     }
@@ -115,6 +115,22 @@ public class CopyRangeTest {
 
         assertTrue(ArrayUtilities.copyRange(src, 7, dst, 2, 2));
         assertArrayEquals(dst, dstExpected);
+    }
+
+
+    @DisplayName ("WHEN srcStart or dstStart are not 0, but all other inputs valid, THEN "
+            + "still returns true and alter the arrays")
+    @Test
+    void testNotZeroIndex() {
+        int[] src = {8, 9, 3, 4, 5, 2, 3, 1, 6, 1, 3};
+        int[] dst = {1, 3, 5, 2, 3};
+        int[] dstExpected = {5, 2, 3, 2, 3};
+        int[] dstExpected2 = {5, 2, 8, 9, 3};
+        assertTrue(ArrayUtilities.copyRange(src, 4, dst, 0, 3));
+        assertArrayEquals(dst, dstExpected);
+
+        assertTrue(ArrayUtilities.copyRange(src, 0, dst, 2, 3));
+        assertArrayEquals(dst, dstExpected2);
     }
 
 

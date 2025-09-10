@@ -105,4 +105,22 @@ public class Copy2DRangeTest {
         assertTrue(ArrayUtilities.copy2DRange(src, 0, 1, dst, 0, 0, 1, 3));
         assertArrayEquals(new int[]{2,3,4,9}, dst[0]);
     }
+
+
+    @DisplayName ("WHEN copying region doesn't start at 0,0, but is still valid, THEN still returns true")
+    @Test
+    void testNotZeroIndex() {
+        int[][] src = {
+                {1,2,3,4},
+                {5,6}
+        };
+        int[][] dst = {
+                {9,9,9,9},
+                {9,9}
+        };
+
+        int[][] dstExpected = {{9, 9, 9, 9}, {9, 6}};
+        assertTrue(ArrayUtilities.copy2DRange(src, 1, 1, dst, 1, 1, 1, 1));
+        assertArrayEquals(dst, dstExpected);
+    }
 }
