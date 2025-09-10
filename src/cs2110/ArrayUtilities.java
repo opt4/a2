@@ -21,11 +21,20 @@ public class ArrayUtilities {
                 || ((dstStart+length) > dst.length)) { // check if range exceeds bounds of dst
             return false;
         }
-        // At the x = k step, dst[dstStart, dstStart + k] holds values from
+
+        int[] copyArray = new int [length]; // creating an array to store the range we are copying
+        // At the x = k step, copyArray[0, k] holds values from
         // src[srcStart, srcStart + k]
         for (int x=0; x<length; x++) {
-             dst[dstStart+x] = src[srcStart+x];
+            copyArray[x] = src[srcStart+x]; // fills the copyArray w/ the range
         }
+
+        // At the x = k step, dst[dstStart, dstStart + k] holds values from
+        // copyArray[0, k]
+        for (int x=0; x<length; x++) {
+            dst[dstStart+x] = copyArray[x]; // copies from copyArray to dst array
+        }
+
         return true;
     }
 
@@ -60,6 +69,13 @@ public class ArrayUtilities {
         }
         // At the i = k step, dst[dstI, dstI + k] holds values from src[srcI, srcI + k] according to
         // dstI, dstJ, and length.
+
+        // TODO: fix error where copying an array to & from itself doesn't work properly.
+        //  Basically if the src & dst indices overlap, since we only copy 1 row at a time,
+        //  if we copy from a src row that's already been edited as a dst row, it's wrong
+        //  (ie, we start copying from row 1 to row 2; we want to copy 3 rows. On the first step,
+        //  row 2 is altered. On the second step, we are copying from row 2 to 3...but we aren't
+        //  copying from the original row 2, so it doesn't copy "as expected"
         for (int i=0; i<height; i++) {
             copyRange(src[srcI + i], srcJ, dst[dstI + i], dstJ, width);
             }

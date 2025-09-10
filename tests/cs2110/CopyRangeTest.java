@@ -98,10 +98,14 @@ public class CopyRangeTest {
     void testSameArray() {
         int[] src = {8, 9, 3, 4, 5, 2, 3, 1, 6, 1, 3};
         int[] dst = src;
+        int[] firstExpected = {8, 9, 8, 9, 3, 4, 3, 1, 6, 1, 3};
         assertTrue(ArrayUtilities.copyRange(src, 0, dst, 2, 4));
+        assertArrayEquals(dst, firstExpected);
+
         assertTrue(ArrayUtilities.copyRange(src, 0, src, 2, 4));
         assertFalse(ArrayUtilities.copyRange(src, 0, src, 2, -4));
         assert(src == dst);
+
     }
 
 
