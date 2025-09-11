@@ -45,6 +45,8 @@ public class ArrayUtilities {
      * given array and returns 'true' if the copy is possible, returns 'false' if any inputs are invalid
      * (ie negative height or width, or out of bounds errors)
      */
+    
+    
     static boolean copy2DRange(int[][] src, int srcI, int srcJ, int[][] dst, int dstI, int dstJ,
             int height, int width) {
 
@@ -68,8 +70,8 @@ public class ArrayUtilities {
             }
         }
 
-        int[][] srcInit = new int[src.length][];
-        // At the i = k step, srcInit holds all values from src.
+        int[][] srcInit = new int[src.length][]; // will be a copy of src array
+        // At the x = k step, srcInit holds all values from src[0, k].
         for (int x=0; x<src.length; x++) {
             srcInit[x] = new int[src[x].length];
             copyRange(src[x], 0, srcInit[x], 0, src[x].length);
@@ -82,10 +84,4 @@ public class ArrayUtilities {
             }
         return true;
     }
-    // TODO: fix error where copying an array to & from itself doesn't work properly.
-    //  Basically if the src & dst indices overlap, since we only copy 1 row at a time,
-    //  if we copy from a src row that's already been edited as a dst row, it's wrong
-    //  (ie, we start copying from row 1 to row 2; we want to copy 3 rows. On the first step,
-    //  row 2 is altered. On the second step, we are copying from row 2 to 3...but we aren't
-    //  copying from the original row 2, so it doesn't copy "as expected"
 }
